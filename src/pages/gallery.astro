@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE_INFO } from '../data/siteData';
+import { GALLERY_PHOTOS, GALLERY_CATEGORIES } from '../data/galleryData';
+
+const counts: Record<string, number> = { All: GALLERY_PHOTOS.length };
+for (const photo of GALLERY_PHOTOS) {
+  counts[photo.tag] = (counts[photo.tag] || 0) + 1;
+}
+
+const FILTERS = GALLERY_CATEGORIES.map((label) => ({
+  label,
+  count: counts[label] ?? 0,
+}));
+---
+
+<BaseLayout
+  title="Gallery — Sarvagun Gyannodaya Trust"
+  description={`Photo gallery of field operations, programmes, and events from ${SITE_INFO.name}.`}
+>
+  <PageHero
+    kicker="Gallery"
+    title="Moments from the field"
+    description="Classrooms, tournaments, plantation drives and community gatherings — documented as they happened, across the communities we serve."
+  />
+
+  <section class="section bg-paper">
+    <div class="shell">
+      <!-- Filters -->
+      <div class="flex flex-wrap items-center justify-between gap-5 mb-10" data-animate="fade-up">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter gallery by category">
+          {FILTERS.map((filter, i) => (
+            <button
+              type="button"
+              class:list={[
+                'gallery-filter text-[0.7rem] font-bold uppercase tracking-[0.14em] px-4 py-2.5 border transition-colors',
+                i === 0
+                  ? 'bg-ink text-white border-ink'
+                  : 'bg-white text-ink-soft border-line hover:border-saffron hover:text-saffron-deep',
+              ]}
+              data-filter={filter.label}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {filter.label}
+              <span class:list={['ml-2', i === 0 ? 'text-white/50' : 'text-ink-faint']}>
+                {filter.count}
+              </span>
+            </button>
+          ))}
+        </div>
+        <p class="text-ink-faint text-sm" id="gallery-count" aria-live="polite">
+          Showing all {GALLERY_PHOTOS.length} photos
+        </p>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="gallery-grid" data-animate="stagger">
+        {GALLERY_PHOTOS.map((photo, i) => (
+          <button
+            type="button"
+            class="gallery-item group relative overflow-hidden border border-line bg-mist aspect-square text-left"
+            data-tag={photo.tag}
+            data-index={i}
+            aria-label={`View photo: ${photo.title}`}
+          >
+            <img
+              src={photo.src}
+              alt={photo.title}
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <span class="absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 pointer-events-none">
+              <span class="text-[0.6rem] font-bold tracking-wider uppercase text-amber-300 mb-0.5">
+                {photo.tag}
+              </span>
+              <span class="text-xs font-semibold text-white leading-snug">{photo.title}</span>
+            </span>
+            <span class="absolute top-2 right-2 w-8 h-8 bg-white/90 text-ink flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+              </svg>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <p class="text-center text-ink-faint text-sm mt-10" data-animate="fade-up">
+        Want the stories behind these pictures?
+        <a href="/media" class="link-arrow align-middle ml-1">Visit the Media Center</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-[100] hidden bg-black/92 p-4 md:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Photo viewer"
+  >
+    <button
+      type="button"
+      id="lb-close"
+      class="absolute top-4 right-4 md:top-6 md:right-6 w-11 h-11 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+      aria-label="Close viewer"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      id="lb-prev"
+      class="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+      aria-label="Previous photo"
+    >
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      id="lb-next"
+      class="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+      aria-label="Next photo"
+    >
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <div class="w-full h-full flex flex-col items-center justify-center gap-4">
+      <img id="lb-img" src="" alt="" class="max-w-full max-h-[72vh] object-contain" />
+      <figcaption class="text-center max-w-xl">
+        <span id="lb-tag" class="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-amber-300 block mb-1.5"></span>
+        <p id="lb-title" class="text-white font-display text-lg md:text-xl leading-snug"></p>
+      </figcaption>
+      <p id="lb-counter" class="text-white/40 text-xs font-semibold tracking-widest"></p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.gallery-item'));
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-filter'));
+  const countEl = document.getElementById('gallery-count');
+  const total = items.length;
+
+  const lightbox = document.getElementById('lightbox')!;
+  const lbImg = document.getElementById('lb-img') as HTMLImageElement;
+  const lbTag = document.getElementById('lb-tag')!;
+  const lbTitle = document.getElementById('lb-title')!;
+  const lbCounter = document.getElementById('lb-counter')!;
+
+  let active: HTMLElement[] = [];
+  let current = 0;
+  let lastFocused: HTMLElement | null = null;
+
+  const label = (el: HTMLElement) => ({
+    src: (el.querySelector('img') as HTMLImageElement).src,
+    alt: (el.querySelector('img') as HTMLImageElement).alt,
+    tag: el.dataset.tag || '',
+    title: el.querySelector('img')?.alt || '',
+  });
+
+  function applyFilter(tag: string) {
+    active = items.filter((el) => tag === 'All' || el.dataset.tag === tag);
+    items.forEach((el) => {
+      el.classList.toggle('hidden', !active.includes(el));
+    });
+
+    filters.forEach((btn) => {
+      const on = btn.dataset.filter === tag;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('bg-ink', on);
+      btn.classList.toggle('text-white', on);
+      btn.classList.toggle('border-ink', on);
+      btn.classList.toggle('bg-white', !on);
+      btn.classList.toggle('text-ink-soft', !on);
+      btn.classList.toggle('border-line', !on);
+      btn.classList.toggle('hover:border-saffron', !on);
+      btn.classList.toggle('hover:text-saffron-deep', !on);
+    });
+
+    if (countEl) {
+      countEl.textContent =
+        tag === 'All'
+          ? `Showing all ${total} photos`
+          : `Showing ${active.length} ${tag} photo${active.length === 1 ? '' : 's'}`;
+    }
+  }
+
+  filters.forEach((btn) => {
+    btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'All'));
+  });
+
+  function render() {
+    const data = label(active[current]);
+    lbImg.src = data.src;
+    lbImg.alt = data.alt;
+    lbTag.textContent = data.tag;
+    lbTitle.textContent = data.title;
+    lbCounter.textContent = `${current + 1} / ${active.length}`;
+  }
+
+  function open(el: HTMLElement) {
+    active = items.filter((item) => !item.classList.contains('hidden'));
+    current = Math.max(0, active.indexOf(el));
+    lastFocused = el;
+    render();
+    lightbox.classList.remove('hidden');
+    lightbox.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    (document.getElementById('lb-close') as HTMLButtonElement).focus();
+  }
+
+  function close() {
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+    lastFocused?.focus();
+  }
+
+  function step(delta: number) {
+    if (!active.length) return;
+    current = (current + delta + active.length) % active.length;
+    render();
+  }
+
+  items.forEach((el) => el.addEventListener('click', () => open(el)));
+  document.getElementById('lb-close')?.addEventListener('click', close);
+  document.getElementById('lb-prev')?.addEventListener('click', () => step(-1));
+  document.getElementById('lb-next')?.addEventListener('click', () => step(1));
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) close();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('hidden')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+</script>

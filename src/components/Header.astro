@@ -49,7 +49,7 @@ import { SITE_INFO } from '../data/siteData';
       <div class="hidden lg:flex items-center gap-1">
         <!-- About Us Dropdown -->
         <div class="nav-dropdown py-5">
-          <a href="/about" class="px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors flex items-center gap-1">
+          <a href="/about" class="px-3 xl:px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors flex items-center gap-1">
             About Us
             <svg class="w-3.5 h-3.5 opacity-50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
           </a>
@@ -63,7 +63,7 @@ import { SITE_INFO } from '../data/siteData';
 
         <!-- Our Work Dropdown -->
         <div class="nav-dropdown py-5">
-          <a href="/our-work" class="px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors flex items-center gap-1">
+          <a href="/our-work" class="px-3 xl:px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors flex items-center gap-1">
             Our Work
             <svg class="w-3.5 h-3.5 opacity-50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
           </a>
@@ -80,22 +80,27 @@ import { SITE_INFO } from '../data/siteData';
 
         <!-- Media Dropdown -->
         <div class="nav-dropdown py-5">
-          <a href="/media" class="px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors flex items-center gap-1">
+          <a href="/media" class="px-3 xl:px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors flex items-center gap-1">
             Media
             <svg class="w-3.5 h-3.5 opacity-50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
           </a>
           <div class="nav-dropdown-menu">
             <a href="/media/reports" class="nav-dropdown-item">Media Reports</a>
             <a href="/media/press-releases" class="nav-dropdown-item">Press Release</a>
-            <a href="/media/events" class="nav-dropdown-item">Events & Campaigns</a>
           </div>
         </div>
 
         <!-- Direct links -->
-        <a href="/impact" class="px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors">
+        <a href="/media/events" class="px-3 xl:px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors">
+          Events
+        </a>
+        <a href="/gallery" class="px-3 xl:px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors">
+          Gallery
+        </a>
+        <a href="/impact" class="px-3 xl:px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors">
           Impact Stories
         </a>
-        <a href="/contact" class="px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors">
+        <a href="/contact" class="px-3 xl:px-4 py-2 text-sm font-medium text-ink-soft hover:text-saffron transition-colors">
           Contact
         </a>
       </div>
@@ -138,9 +143,10 @@ import { SITE_INFO } from '../data/siteData';
         <p class="px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink-faint mt-3">Media</p>
         <a href="/media/reports" class="px-4 py-2 text-sm text-ink-soft hover:text-saffron hover:bg-saffron-light">Media Reports</a>
         <a href="/media/press-releases" class="px-4 py-2 text-sm text-ink-soft hover:text-saffron hover:bg-saffron-light">Press Release</a>
-        <a href="/media/events" class="px-4 py-2 text-sm text-ink-soft hover:text-saffron hover:bg-saffron-light">Events</a>
 
         <div class="border-t border-gray-100 mt-3 pt-3">
+          <a href="/media/events" class="px-4 py-2.5 text-sm font-semibold text-ink block hover:text-saffron">Events</a>
+          <a href="/gallery" class="px-4 py-2.5 text-sm font-semibold text-ink block hover:text-saffron">Gallery</a>
           <a href="/impact" class="px-4 py-2.5 text-sm font-semibold text-ink block hover:text-saffron">Impact Stories</a>
           <a href="/contact" class="px-4 py-2.5 text-sm font-semibold text-ink block hover:text-saffron">Contact Us</a>
         </div>

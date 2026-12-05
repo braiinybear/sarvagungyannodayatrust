@@ -23,7 +23,7 @@ import { PROGRAMS } from '../data/programsData';
 
     <div class="relative shell pb-20 pt-40 z-10">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 mb-4" data-animate="fade-in">
+        <div class="inline-flex items-center gap-2 mb-4">
           <span class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-amber-400 bg-amber-950/70 px-3 py-1 border border-amber-500/30">
             Registered Public Charitable Trust • 80G Tax Exempt
           </span>
@@ -31,16 +31,40 @@ import { PROGRAMS } from '../data/programsData';
         <h1 class="text-white text-4xl sm:text-5xl md:text-6xl font-display font-semibold leading-[1.15] mb-6" data-animate="hero-text">
           Education, Dignity &amp; Service — For Every Life.
         </h1>
-        <p class="text-white/80 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl font-normal" data-animate="fade-up" data-delay="0.5">
+        <p class="text-white/80 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl font-normal">
           Rooted in Swami Vivekananda's philosophy: <em class="text-amber-200">"Service to man is service to God."</em> Empowering youth, elderly, sports talent, and rural communities across India.
         </p>
-        <div class="flex flex-wrap items-center gap-4" data-animate="fade-up" data-delay="0.7">
+        <div class="flex flex-wrap items-center gap-4">
           <a href="/our-work" class="btn btn-primary text-sm font-semibold tracking-wide py-3.5 px-7">
             Explore Our Work
           </a>
           <a href="/about" class="btn btn-outline text-sm font-semibold tracking-wide py-3.5 px-7">
             About the Trust
           </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact at a Glance -->
+  <section class="bg-white border-b border-line">
+    <div class="shell py-14 md:py-16">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-8">
+        <div>
+          <p class="font-display text-4xl md:text-[3.25rem] font-semibold text-ink tracking-tight leading-none" data-animate="counter" data-target="50000" data-suffix="+">0</p>
+          <p class="text-ink-faint text-sm mt-3">Lives impacted across India</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl md:text-[3.25rem] font-semibold text-ink tracking-tight leading-none" data-animate="counter" data-target="30" data-suffix="+">0</p>
+          <p class="text-ink-faint text-sm mt-3">Communities reached</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl md:text-[3.25rem] font-semibold text-ink tracking-tight leading-none" data-animate="counter" data-target="7">0</p>
+          <p class="text-ink-faint text-sm mt-3">Focus pillars of impact</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl md:text-[3.25rem] font-semibold text-ink tracking-tight leading-none">100%</p>
+          <p class="text-ink-faint text-sm mt-3">Transparent fund allocation</p>
         </div>
       </div>
     </div>
@@ -319,7 +343,7 @@ import { PROGRAMS } from '../data/programsData';
         <a href="/media" class="link-more text-sm hidden md:inline-flex">Explore Full Photo Gallery</a>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" data-animate="stagger" data-stagger-delay="0.08">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4" data-animate="stagger" data-stagger-delay="0.08">
         <div class="group relative overflow-hidden aspect-square border border-line bg-white">
           <img
             src="/images/nation-building/2f5a282e-db2a-485a-b5a0-a61f978d5d9b.jpg"
@@ -396,23 +420,28 @@ import { PROGRAMS } from '../data/programsData';
   </section>
 
 
-  <!-- Final CTA — Clean, simple -->
-  <section class="bg-navy-deep text-white py-20 text-center">
-    <div class="shell max-w-2xl mx-auto">
-      <h2 class="text-2xl md:text-4xl font-display font-semibold mb-5" data-animate="fade-up">
-        A Small Act, A Lifetime of Change.
+  <!-- Support Our Mission -->
+  <section class="bg-navy-deep text-white py-20">
+    <div class="shell max-w-2xl mx-auto text-center">
+      <p class="kicker block mb-4">Support Our Work</p>
+      <h2 class="text-3xl md:text-4xl font-display font-semibold mb-6 leading-tight" data-animate="fade-up">
+        Every act of giving creates lasting change.
       </h2>
-      <p class="text-white/60 text-base leading-relaxed mb-8" data-animate="fade-up" data-delay="0.15">
-        Donate, volunteer, or partner with us. Every contribution directly funds our 7 pillars of work.
+      <p class="text-white/55 text-base leading-relaxed mb-10">
+        Your contribution — whether financial support, time, or partnership — directly reaches communities through our field operations across India.
       </p>
-      <div class="flex flex-wrap justify-center gap-3" data-animate="fade-up" data-delay="0.3">
-        <a href="/get-involved/donate" class="btn btn-primary">
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/get-involved/donate" class="btn btn-primary py-3.5 px-8">
           Donate Now
         </a>
-        <a href="/contact" class="btn btn-outline">
-          Contact Us
+        <a href="/get-involved/volunteer" class="btn btn-outline py-3.5 px-8">
+          Volunteer With Us
+        </a>
+        <a href="/contact" class="btn btn-outline py-3.5 px-8">
+          Get In Touch
         </a>
       </div>
     </div>
   </section>
 </BaseLayout>
+

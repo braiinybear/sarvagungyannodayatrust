@@ -141,10 +141,10 @@
     background: #FFFFFF;
     border: 1px solid var(--color-line);
     overflow: hidden;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: box-shadow 0.3s ease;
   }
   .card:hover {
-    border-color: #B45309;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
   }
 
   /* Category badge — crisp uppercase tag pill */
@@ -227,6 +227,32 @@
   .link-more:hover {
     color: var(--color-saffron);
     border-color: var(--color-saffron);
+  }
+
+  /* Text link with trailing arrow — editorial style */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    transition: color 0.2s ease, gap 0.2s ease;
+  }
+
+  .link-arrow::after {
+    content: "";
+    width: 0.95rem;
+    height: 0.95rem;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat center / contain;
+  }
+
+  .link-arrow:hover {
+    color: var(--color-saffron);
+    gap: 0.75rem;
   }
 }
 

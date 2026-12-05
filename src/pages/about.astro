@@ -2,8 +2,62 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import QuoteBlock from '../components/QuoteBlock.astro';
+import IconEducation from '../components/icons/IconEducation.astro';
+import IconEnvironment from '../components/icons/IconEnvironment.astro';
+import IconNation from '../components/icons/IconNation.astro';
+import IconSocial from '../components/icons/IconSocial.astro';
+import IconSpirituality from '../components/icons/IconSpirituality.astro';
 import { SITE_INFO } from '../data/siteData';
 import { VALUES, LEADERSHIP, FOUNDER_ACHIEVEMENTS } from '../data/teamData';
+import { WHO_WE_ARE, PHILOSOPHY, CHANGE_WE_WANT, type PillarIcon } from '../data/aboutData';
+
+type IconComponent = typeof IconEducation;
+
+interface AboutNode {
+  type: 'pillar' | 'hub';
+  title: string;
+  desc: string;
+  icon: PillarIcon;
+  Icon: IconComponent;
+  href?: string;
+  pos?: string;
+}
+
+const ICONS: Record<PillarIcon, IconComponent> = {
+  education: IconEducation,
+  environment: IconEnvironment,
+  nation: IconNation,
+  social: IconSocial,
+  spirituality: IconSpirituality,
+};
+
+const PILLAR_POSITIONS = [
+  'lg:col-start-1 lg:row-start-1',
+  'lg:col-start-3 lg:row-start-1',
+  'lg:col-start-1 lg:row-start-2',
+  'lg:col-start-3 lg:row-start-2',
+];
+
+const PILLARS: AboutNode[] = WHO_WE_ARE.pillars.map((pillar, i) => ({
+  type: 'pillar',
+  ...pillar,
+  Icon: ICONS[pillar.icon],
+  pos: PILLAR_POSITIONS[i],
+}));
+
+const HUB: AboutNode = {
+  type: 'hub',
+  ...WHO_WE_ARE.hub,
+  Icon: ICONS[WHO_WE_ARE.hub.icon],
+};
+
+const ORDERED: AboutNode[] = [PILLARS[0], PILLARS[1], HUB, PILLARS[2], PILLARS[3]];
+
+const CHANGE_CARDS = CHANGE_WE_WANT.items.map((item, i) => ({
+  ...item,
+  number: String(i + 1).padStart(2, '0'),
+  isLast: i === CHANGE_WE_WANT.items.length - 1,
+}));
 ---
 
 <BaseLayout title="About Us" description={`Learn about ${SITE_INFO.name}, our mission, and our founder ${SITE_INFO.founder.name}`}>
@@ -12,53 +66,191 @@ import { VALUES, LEADERSHIP, FOUNDER_ACHIEVEMENTS } from '../data/teamData';
     kicker="About Us"
     title="A vision for lasting change"
     description={`Discover our story, our mission, and the people behind ${SITE_INFO.name}.`}
-  />
+  >
+    <nav class="flex flex-wrap gap-2 mt-8" aria-label="On this page" data-animate="fade-up" data-delay="0.6">
+      {[
+        { label: 'Who We Are', href: '#who-we-are' },
+        { label: 'Our Philosophy', href: '#philosophy' },
+        { label: 'The Change', href: '#change' },
+        { label: 'Founder', href: '#founder' },
+        { label: 'Governance', href: '#governance' },
+      ].map((item) => (
+        <a
+          href={item.href}
+          class="text-[0.7rem] font-bold uppercase tracking-[0.14em] px-3.5 py-2 border border-white/25 text-white/80 hover:border-amber-400 hover:text-amber-300 transition-colors"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </PageHero>
 
-  <!-- Our Story Section -->
-  <section class="section bg-paper">
-    <div class="shell grid lg:grid-cols-2 gap-14 items-center">
-      <div>
-        <p class="kicker mb-4">Our Story</p>
-        <h2 class="text-3xl md:text-5xl text-ink mb-6 font-display">Born of a simple belief</h2>
-        <p class="text-ink-soft mb-4 leading-relaxed">
-          {SITE_INFO.name} was founded with a simple belief: every person deserves
-          access to education, dignity in old age, and the opportunity to thrive.
-        </p>
-        <p class="text-ink-soft mb-4 leading-relaxed">
-          What started as a small initiative has grown into a movement impacting thousands
-          of lives across India. We work at the intersection of education, elderly care,
-          and community development to create sustainable change.
-        </p>
-        <p class="text-ink-soft leading-relaxed">
-          Our approach is rooted in compassion, transparency, and a deep commitment
-          to the communities we serve.
-        </p>
+  <!-- 01 — Who We Are -->
+  <section id="who-we-are" class="section bg-paper scroll-mt-24">
+    <div class="shell">
+      <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-7 lg:gap-16 items-end mb-14" data-animate="fade-up">
+        <div>
+          <p class="kicker mb-4">{WHO_WE_ARE.kicker}</p>
+          <h2 class="text-3xl md:text-5xl lg:text-[3.1rem] leading-[1.08] text-ink font-display">{WHO_WE_ARE.title}</h2>
+        </div>
+        <div class="lg:pb-2">
+          <p class="text-ink-soft text-lg leading-relaxed mb-4">{WHO_WE_ARE.lead}</p>
+          <p class="text-ink-faint leading-relaxed">{WHO_WE_ARE.support}</p>
+        </div>
       </div>
-      <div class="img-frame aspect-4/3 overflow-hidden">
-        <img
-          src="/images/nation-building/2e270fb0-26aa-49fc-815a-f8f88a1fbbc8.jpg"
-          alt="Sarvagun Gyannodaya Trust community coming together"
-          loading="lazy"
-          class="w-full h-full object-cover"
-        />
+
+      <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-x-10 lg:gap-y-10" data-animate="stagger">
+        {ORDERED.map((Node) =>
+          Node.type === 'hub' ? (
+            <div class="relative sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:row-span-2 self-center justify-self-center">
+              <span class="hidden lg:block absolute -inset-6 rounded-full border border-dashed border-saffron/30" aria-hidden="true"></span>
+              <div class="relative w-44 h-44 lg:w-48 lg:h-48 rounded-full bg-navy-deep text-white flex flex-col items-center justify-center text-center px-7 shadow-[0_0_0_10px_rgba(217,119,6,0.08)]">
+                <Node.Icon className="w-7 h-7 text-amber-300 mb-2.5" />
+                <p class="font-display text-base lg:text-lg leading-tight">{Node.title}</p>
+                <p class="text-[0.6rem] uppercase tracking-[0.15em] text-white/50 mt-2">{Node.desc}</p>
+              </div>
+            </div>
+          ) : (
+            <a
+              href={Node.href}
+              class:list={[
+                'card relative p-7 flex flex-col group transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,0,0,0.08)]',
+                Node.pos,
+              ]}
+            >
+              <span class="absolute inset-x-0 top-0 h-0.5 bg-saffron origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" aria-hidden="true"></span>
+              <div class="w-12 h-12 bg-saffron/10 text-saffron flex items-center justify-center mb-5 group-hover:bg-saffron group-hover:text-white transition-colors">
+                <Node.Icon className="w-6 h-6" />
+              </div>
+              <h3 class="font-display text-lg text-ink mb-2 leading-snug">{Node.title}</h3>
+              <p class="text-ink-faint text-sm leading-relaxed">{Node.desc}</p>
+              <span class="mt-auto pt-5 inline-flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-wider text-saffron-deep group-hover:gap-2.5 transition-all">
+                Explore
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          )
+        )}
+      </div>
+
+      <p class="text-center text-ink-faint text-sm mt-12" data-animate="fade-up">
+        Five dimensions, one integrated mission — no pillar stands alone.
+      </p>
+    </div>
+  </section>
+
+  <!-- 02 — Why We Exist / Our Philosophy -->
+  <section id="philosophy" class="section bg-mist border-t border-line/60 scroll-mt-24">
+    <div class="shell">
+      <div class="text-center max-w-2xl mx-auto mb-14" data-animate="fade-up">
+        <p class="kicker mb-4">{PHILOSOPHY.kicker}</p>
+        <h2 class="text-3xl md:text-[3.4rem] leading-[1.08] text-ink mb-5 font-display">{PHILOSOPHY.title}</h2>
+        <p class="text-ink-faint leading-relaxed">{PHILOSOPHY.intro}</p>
+      </div>
+
+      <div class="relative max-w-3xl mx-auto" data-animate="stagger">
+        <span class="hidden lg:block absolute left-1/2 top-2 bottom-2 w-px bg-linear-to-b from-transparent via-line to-transparent -translate-x-1/2" aria-hidden="true"></span>
+
+        {PHILOSOPHY.steps.map((step, i) => (
+          <div class={i > 0 ? 'relative pt-11' : 'relative'}>
+            {i > 0 && (
+              <span class="absolute top-2 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-mist border border-line flex items-center justify-center" aria-hidden="true">
+                <svg class="w-3.5 h-3.5 text-saffron" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            )}
+
+            {step.note ? (
+              <div class="card bg-navy-deep border-navy border-t-2 border-t-amber-400 p-6 md:p-8 relative z-10">
+                <div class="flex items-center gap-4 mb-5">
+                  <span class="shrink-0 w-11 h-11 bg-white/10 text-amber-300 font-display font-semibold text-sm flex items-center justify-center">{step.number}</span>
+                  <h3 class="font-display text-xl md:text-2xl text-white">{step.title}</h3>
+                </div>
+                <p class="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-amber-400/80 mb-3">The Outcome</p>
+                <p class="font-display italic text-lg md:text-xl text-amber-200 leading-snug">“{step.note}”</p>
+              </div>
+            ) : (
+              <div class="card border-l-2 border-l-saffron p-6 md:p-7 flex items-start gap-5 relative z-10">
+                <span class="shrink-0 w-11 h-11 bg-saffron/10 text-saffron-deep font-display font-semibold text-sm flex items-center justify-center">{step.number}</span>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-display text-xl md:text-2xl text-ink mb-3">{step.title}</h3>
+                  <div class="flex flex-wrap gap-2">
+                    {step.points.map((p) => (
+                      <span class="text-[0.7rem] font-bold uppercase tracking-wider px-2.5 py-1 bg-saffron-light text-saffron-deep border border-amber-200/70">
+                        {p}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — The Change We Want to Create -->
+  <section id="change" class="section bg-paper border-t border-line/60 scroll-mt-24">
+    <div class="shell">
+      <div class="text-center max-w-2xl mx-auto mb-14" data-animate="fade-up">
+        <p class="kicker mb-4">{CHANGE_WE_WANT.kicker}</p>
+        <h2 class="text-3xl md:text-[3.4rem] leading-[1.08] text-ink mb-5 font-display">{CHANGE_WE_WANT.title}</h2>
+        <p class="text-ink-faint leading-relaxed">{CHANGE_WE_WANT.intro}</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6" data-animate="stagger">
+        {CHANGE_CARDS.map((item) => (
+          <div class:list={[
+            'h-full transition-all duration-300 hover:-translate-y-1',
+            item.isLast
+              ? 'card bg-navy-deep border-navy p-7 lg:col-span-3 lg:flex lg:items-center lg:gap-8'
+              : 'card p-7 flex flex-col hover:shadow-[0_14px_36px_rgba(0,0,0,0.08)]',
+          ]}>
+            <div class:list={['min-w-0', item.isLast && 'lg:flex-1']}>
+              <span class:list={[
+                'block font-display text-sm font-semibold mb-4',
+                item.isLast ? 'text-amber-300' : 'text-saffron-deep',
+              ]}>
+                {item.number}
+              </span>
+              <h3 class:list={['font-display text-xl leading-snug', item.isLast ? 'text-white' : 'text-ink']}>
+                {item.title}
+              </h3>
+            </div>
+            <p class:list={[
+              'text-sm leading-relaxed',
+              item.isLast
+                ? 'mt-4 lg:mt-0 lg:w-[42%] lg:shrink-0 lg:border-l lg:border-white/15 lg:pl-8 text-white/70'
+                : 'mt-3 text-ink-soft',
+            ]}>
+              {item.line}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- In the Field Media Section -->
-  <section class="section bg-mist">
+  <section class="section bg-mist border-t border-line/60">
     <div class="shell grid lg:grid-cols-2 gap-14 items-center">
-      <video
-        class="w-full aspect-video object-cover order-2 lg:order-1"
-        src="https://videos.pexels.com/video-files/6646649/6646649-hd_1920_1080_30fps.mp4"
-        poster="/images/social-work/54e0730e-169c-462b-9dd7-f0f9d84bd28f.jpg"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-      ></video>
-      <div class="order-1 lg:order-2">
+      <div class="order-2 lg:order-1 border border-line bg-white p-2" data-animate="fade-up">
+        <video
+          class="w-full aspect-video object-cover"
+          src="https://videos.pexels.com/video-files/6646649/6646649-hd_1920_1080_30fps.mp4"
+          poster="/images/social-work/54e0730e-169c-462b-9dd7-f0f9d84bd28f.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+      <div class="order-1 lg:order-2" data-animate="fade-up">
         <p class="kicker mb-5">In the Field</p>
         <h2 class="text-[2.2rem] md:text-[3rem] mb-6 font-display">Service in action</h2>
         <p class="text-ink-soft text-lg mb-8 leading-relaxed">
@@ -71,9 +263,9 @@ import { VALUES, LEADERSHIP, FOUNDER_ACHIEVEMENTS } from '../data/teamData';
   </section>
 
   <!-- Founder Section -->
-  <section class="section bg-mist border-t border-line/60">
+  <section id="founder" class="section bg-cream border-t border-line/60 scroll-mt-24">
     <div class="shell grid lg:grid-cols-2 gap-14 items-center">
-      <div class="order-2 lg:order-1 space-y-6">
+      <div class="order-2 lg:order-1 space-y-6" data-animate="fade-up">
         <div class="card overflow-hidden">
           <div class="aspect-4/3 overflow-hidden bg-white">
             <img
@@ -91,7 +283,7 @@ import { VALUES, LEADERSHIP, FOUNDER_ACHIEVEMENTS } from '../data/teamData';
           variant="card"
         />
       </div>
-      <div class="order-1 lg:order-2">
+      <div class="order-1 lg:order-2" data-animate="fade-up">
         <p class="kicker mb-4">Our Founder &amp; Settlor</p>
         <h2 class="text-3xl md:text-5xl text-ink mb-6 font-display">{SITE_INFO.founder.name}</h2>
         <p class="text-ink-soft mb-6 leading-relaxed">
@@ -119,54 +311,67 @@ import { VALUES, LEADERSHIP, FOUNDER_ACHIEVEMENTS } from '../data/teamData';
   </section>
 
   <!-- Mission & Vision Grid -->
-  <section class="section bg-paper">
-    <div class="shell grid md:grid-cols-2 gap-7">
-      <div class="card p-9">
-        <div class="w-14 h-14 bg-saffron/10 flex items-center justify-center mb-6 text-saffron">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9" />
-            <circle cx="12" cy="12" r="5" />
-            <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-          </svg>
-        </div>
-        <h3 class="font-display text-2xl mb-4">Our Mission</h3>
-        <p class="text-ink-soft leading-relaxed">
-          To empower underprivileged communities through education, elderly care,
-          and sustainable development, creating lasting change that uplifts
-          individuals and strengthens society.
-        </p>
+  <section class="section bg-paper border-t border-line/60">
+    <div class="shell">
+      <div class="text-center max-w-2xl mx-auto mb-12" data-animate="fade-up">
+        <p class="kicker mb-4">What Drives Us</p>
+        <h2 class="text-3xl md:text-[3.2rem] leading-[1.1] text-ink font-display">Mission &amp; Vision</h2>
       </div>
-      <div class="card p-10">
-        <div class="w-12 h-12 bg-saffron/15 flex items-center justify-center mb-6 text-saffron">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" />
-            <circle cx="12" cy="12" r="2.5" />
-          </svg>
+
+      <div class="card md:flex max-w-5xl mx-auto" data-animate="fade-up">
+        <div class="flex-1 p-8 md:p-10">
+          <div class="w-14 h-14 bg-saffron/10 flex items-center justify-center mb-6 text-saffron">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="5" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-4">Our Mission</h3>
+          <p class="text-ink-soft leading-relaxed">
+            To empower underprivileged communities through education, elderly care,
+            and sustainable development, creating lasting change that uplifts
+            individuals and strengthens society.
+          </p>
         </div>
-        <h3 class="font-display text-2xl mb-4">Our Vision</h3>
-        <p class="text-ink-soft leading-relaxed">
-          A society where every individual has access to quality education,
-          dignified elderly care, and equal opportunities to thrive — regardless
-          of their background or circumstances.
-        </p>
+        <div class="flex-1 p-8 md:p-10 border-t md:border-t-0 md:border-l border-line bg-mist/60">
+          <div class="w-14 h-14 bg-saffron/10 flex items-center justify-center mb-6 text-saffron">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" />
+              <circle cx="12" cy="12" r="2.5" />
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-4">Our Vision</h3>
+          <p class="text-ink-soft leading-relaxed">
+            A society where every individual has access to quality education,
+            dignified elderly care, and equal opportunities to thrive — regardless
+            of their background or circumstances.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Our Values Grid -->
-  <section class="section bg-mist">
+  <section class="section bg-mist border-t border-line/60">
     <div class="shell">
-      <h2 class="text-3xl md:text-4xl text-ink mb-12 text-center font-display">Our Values</h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="text-center max-w-2xl mx-auto mb-12" data-animate="fade-up">
+        <p class="kicker mb-4">How We Work</p>
+        <h2 class="text-3xl md:text-[3.2rem] leading-[1.1] text-ink mb-5 font-display">Our Values</h2>
+        <p class="text-ink-faint leading-relaxed">
+          Four principles behind every decision, every programme, and every rupee we spend.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-6" data-animate="stagger">
         {VALUES.map((v) => (
-          <div class="text-center">
-            <div class="w-20 h-20 bg-saffron/10 flex items-center justify-center mx-auto mb-5 text-saffron">
-              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <div class="card p-7 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,0,0,0.08)]">
+            <div class="w-16 h-16 bg-saffron/10 flex items-center justify-center mx-auto mb-5 text-saffron">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d={v.icon} />
               </svg>
             </div>
-            <h3 class="font-display font-semibold mb-2">{v.name}</h3>
-            <p class="text-ink-faint text-sm">{v.desc}</p>
+            <h3 class="font-display font-semibold mb-2 text-lg">{v.name}</h3>
+            <p class="text-ink-faint text-sm leading-relaxed">{v.desc}</p>
           </div>
         ))}
       </div>
@@ -174,12 +379,18 @@ import { VALUES, LEADERSHIP, FOUNDER_ACHIEVEMENTS } from '../data/teamData';
   </section>
 
   <!-- Leadership Team -->
-  <section class="section bg-paper">
+  <section class="section bg-paper border-t border-line/60">
     <div class="shell">
-      <h2 class="text-3xl md:text-4xl text-ink mb-12 text-center font-display">Our Leadership</h2>
-      <div class="grid md:grid-cols-3 gap-7">
+      <div class="text-center max-w-2xl mx-auto mb-12" data-animate="fade-up">
+        <p class="kicker mb-4">The People</p>
+        <h2 class="text-3xl md:text-[3.2rem] leading-[1.1] text-ink mb-5 font-display">Our Leadership</h2>
+        <p class="text-ink-faint leading-relaxed">
+          The trustees who guide strategy, safeguard governance, and keep the mission on course.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6" data-animate="stagger">
         {LEADERSHIP.map((member) => (
-          <div class="card p-8 text-center flex flex-col justify-between">
+          <div class="card p-8 text-center flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,0,0,0.08)]">
             <div>
               <div class="w-24 h-24 rounded-2xl overflow-hidden bg-mist mx-auto mb-5 border border-line flex items-center justify-center">
                 {member.image ? (
@@ -187,6 +398,7 @@ import { VALUES, LEADERSHIP, FOUNDER_ACHIEVEMENTS } from '../data/teamData';
                     src={member.image}
                     alt={member.name}
                     class="w-full h-full object-cover object-top"
+                    loading="lazy"
                   />
                 ) : (
                   <div class={`w-full h-full ${member.isFounder ? 'bg-navy-deep text-white' : 'bg-mist text-ink-faint'} flex items-center justify-center font-display text-2xl`}>
@@ -205,10 +417,16 @@ import { VALUES, LEADERSHIP, FOUNDER_ACHIEVEMENTS } from '../data/teamData';
   </section>
 
   <!-- Governance & Legal Details -->
-  <section class="section bg-mist">
+  <section id="governance" class="section bg-mist border-t border-line/60 scroll-mt-24">
     <div class="shell max-w-3xl mx-auto">
-      <h2 class="text-3xl md:text-4xl text-ink mb-12 text-center font-display">Governance &amp; Registration</h2>
-      <div class="card p-8 md:p-10">
+      <div class="text-center mb-12" data-animate="fade-up">
+        <p class="kicker mb-4">Transparency</p>
+        <h2 class="text-3xl md:text-[3.2rem] leading-[1.1] text-ink mb-5 font-display">Governance &amp; Registration</h2>
+        <p class="text-ink-faint leading-relaxed">
+          Every document you need to verify who we are and how we are funded.
+        </p>
+      </div>
+      <div class="card p-8 md:p-10" data-animate="fade-up">
         <div class="grid md:grid-cols-2 gap-10">
           <div>
             <h3 class="font-display text-lg mb-4">Legal Information</h3>
@@ -221,14 +439,15 @@ import { VALUES, LEADERSHIP, FOUNDER_ACHIEVEMENTS } from '../data/teamData';
           </div>
           <div>
             <h3 class="font-display text-lg mb-4">Annual Reports</h3>
-            <ul class="space-y-2.5">
+            <ul class="space-y-2">
               {["Annual Report 2024-25", "Annual Report 2023-24", "Audited Accounts 2024-25"].map((r) => (
                 <li>
-                  <a href="#" class="text-saffron hover:underline flex items-center gap-2 text-sm">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <a href="#" class="flex items-center gap-2.5 text-sm px-3 py-2.5 border border-line text-ink-soft hover:border-saffron hover:text-saffron-deep hover:bg-saffron-light transition-colors">
+                    <svg class="w-4 h-4 shrink-0 text-saffron" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                       <path stroke-linecap="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM14 2v6h6" />
                     </svg>
-                    {r} [Download]
+                    <span class="flex-1">{r}</span>
+                    <span class="text-[0.65rem] font-bold uppercase tracking-wider">Download</span>
                   </a>
                 </li>
               ))}
@@ -237,7 +456,7 @@ import { VALUES, LEADERSHIP, FOUNDER_ACHIEVEMENTS } from '../data/teamData';
         </div>
         <div class="mt-8 pt-6 border-t border-line">
           <p class="text-ink-faint text-sm">
-            Trust Deed: Available for inspection upon request. Contact us for more information.
+            Trust Deed: Available for inspection upon request. <a href="/contact" class="text-saffron-deep font-semibold hover:underline">Contact us</a> for more information.
           </p>
         </div>
       </div>
