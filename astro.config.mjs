@@ -7,6 +7,9 @@ export default defineConfig({
   site: 'https://sarvagungyannodayatrust.org',
   adapter: cloudflare({ imageService: 'passthrough' }),
   session: false,
+  redirects: {
+    '/about/board-of-trustees': '/about/leadership',
+  },
   vite: {
     plugins: [tailwindcss()],
   },
