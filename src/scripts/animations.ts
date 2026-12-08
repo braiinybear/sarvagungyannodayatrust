@@ -142,28 +142,7 @@ function initAnimations() {
     );
   });
 
-  // ── 7. Counter Animation ──
-  gsap.utils.toArray<HTMLElement>('[data-animate="counter"]').forEach((el) => {
-    const target = parseInt(el.dataset.target || '0', 10);
-    const suffix = el.dataset.suffix || '';
-    const obj = { val: 0 };
-
-    gsap.to(obj, {
-      val: target,
-      duration: 2.0,
-      ease: 'power1.inOut',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 82%',
-        once: true,
-      },
-      onUpdate: () => {
-        el.textContent = Math.ceil(obj.val).toLocaleString() + suffix;
-      }
-    });
-  });
-
-  // ── 8. Hero Text — Cinematic reveal ──
+  // ── 7. Hero Text — Cinematic reveal ──
   gsap.utils.toArray<HTMLElement>('[data-animate="hero-text"]').forEach((el) => {
     // Split into lines/words subtly instead of aggressive trailer effect
     const text = el.textContent?.trim() || '';

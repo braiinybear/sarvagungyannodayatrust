@@ -44,8 +44,7 @@ export const LEADERSHIP: Leader[] = [
 ];
 
 export const FOUNDER_ACHIEVEMENTS = [
-  "Reached 50,000+ lives across India",
-  "Expanded to 30+ communities",
-  "Launched 3 major programs",
+  "Expanded operations across multiple states",
+  "Launched major community programs",
   "Built partnerships with leading organizations",
 ];

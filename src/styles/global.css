@@ -277,3 +277,131 @@
     transform: none !important;
   }
 }
+
+/* ── Admin panel form controls ── */
+@layer components {
+  .admin-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    margin-bottom: 0.375rem;
+  }
+
+  .admin-input,
+  .admin-textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.875rem;
+    font-family: inherit;
+    background: #ffffff;
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+    transition: border-color 0.15s ease;
+  }
+
+  .admin-input:focus,
+  .admin-textarea:focus {
+    outline: none;
+    border-color: var(--color-saffron);
+  }
+
+  .admin-textarea {
+    resize: vertical;
+  }
+
+  .admin-status {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-top: 0.75rem;
+  }
+
+  .admin-status:empty {
+    display: none;
+  }
+
+  .admin-status[data-state='ok'] {
+    color: var(--color-emerald);
+  }
+
+  .admin-status[data-state='err'] {
+    color: var(--color-crimson);
+  }
+
+  .admin-row {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.75rem;
+    background: #ffffff;
+    border: 1px solid var(--color-line);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .admin-row:hover {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .admin-icon-btn {
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-line);
+    background: #ffffff;
+    font-size: 0.9rem;
+    line-height: 1;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .admin-icon-btn:hover {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+
+  .admin-save-btn {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: var(--color-navy);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .admin-save-btn:hover {
+    background: var(--color-navy-deep);
+  }
+
+  .admin-save-btn:disabled,
+  .admin-icon-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+
+  .admin-danger-btn {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--color-crimson);
+    border: 1px solid var(--color-crimson);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .admin-danger-btn:hover {
+    background: var(--color-crimson);
+    color: #ffffff;
+  }
+}

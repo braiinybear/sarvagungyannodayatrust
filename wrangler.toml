@@ -1,6 +1,18 @@
 name = "sarvagungyannodayatrust"
+main = "@astrojs/cloudflare/entrypoints/server"
 compatibility_date = "2026-08-08"
+compatibility_flags = ["assets_navigation_has_no_effect", "nodejs_compat"]
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
 not_found_handling = "404-page"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sarvagun-content"
+database_id = "1d0d78d3-c1d8-428f-8cb7-13f355531663"
+
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "sarvagun-uploads"

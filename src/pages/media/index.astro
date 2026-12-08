@@ -1,10 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { MEDIA_REPORTS, PRESS_RELEASES, EVENTS } from '../../data/mediaData';
-import { GALLERY_PHOTOS } from '../../data/galleryData';
+import { MEDIA_REPORTS, PRESS_RELEASES } from '../../data/mediaData';
+import { listGalleryPhotos, listEvents } from '../../lib/db';
 
-const ALL_FIELD_PHOTOS = GALLERY_PHOTOS;
+export const prerender = false;
+
+const ALL_FIELD_PHOTOS = await listGalleryPhotos();
+const EVENTS = await listEvents();
 ---
 
 <BaseLayout title="Media & Photo Gallery — Sarvagun Gyannodaya Trust" description="Explore media reports, press releases, events, and complete field photo gallery.">
@@ -87,6 +90,11 @@ const ALL_FIELD_PHOTOS = GALLERY_PHOTOS;
           <a href="/media/events" class="link-arrow">View All Events</a>
         </div>
         <div class="grid md:grid-cols-2 gap-8">
+          {EVENTS.length === 0 && (
+            <p class="text-slate-500 text-sm py-8 border border-slate-200 bg-white col-span-full">
+              No events have been published yet.
+            </p>
+          )}
           {EVENTS.map((item) => (
             <div class="vibrant-card p-6 border-l-4 border-l-emerald-600">
               <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-2 block">{item.date}</span>

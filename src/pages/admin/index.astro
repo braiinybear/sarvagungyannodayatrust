@@ -1,0 +1,61 @@
+---
+import AdminLayout from '../../components/admin/AdminLayout.astro';
+import { listEvents, listGalleryPhotos } from '../../lib/db';
+
+export const prerender = false;
+
+const [photos, events] = await Promise.all([listGalleryPhotos(), listEvents()]);
+---
+
+<AdminLayout title="Dashboard">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <div>
+      <p class="kicker">Overview</p>
+      <h1 class="font-display text-3xl font-semibold mt-1">Dashboard</h1>
+    </div>
+    <p class="text-sm text-ink-faint">Edits publish instantly — no redeploy needed.</p>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-6 mb-10">
+    <a href="/admin/gallery" class="card p-6 block">
+      <div class="flex items-baseline justify-between gap-4">
+        <span class="kicker">Gallery photos</span>
+        <span class="font-display text-4xl font-semibold">{photos.length}</span>
+      </div>
+      <p class="text-sm text-ink-faint mt-3">Add, edit, reorder and replace gallery images.</p>
+      <span class="link-arrow mt-4">Open Gallery</span>
+    </a>
+    <a href="/admin/events" class="card p-6 block">
+      <div class="flex items-baseline justify-between gap-4">
+        <span class="kicker">Events</span>
+        <span class="font-display text-4xl font-semibold">{events.length}</span>
+      </div>
+      <p class="text-sm text-ink-faint mt-3">Publish events — the newest three feed the homepage.</p>
+      <span class="link-arrow mt-4">Open Events</span>
+    </a>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="card p-6">
+      <span class="kicker">Quick actions</span>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li><a href="/admin/gallery#add-form" class="link-arrow">Add a gallery photo</a></li>
+        <li><a href="/admin/events#add-form" class="link-arrow">Publish an event</a></li>
+      </ul>
+    </div>
+    <div class="card p-6">
+      <span class="kicker">Public pages</span>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li>
+          <a href="/" class="link-arrow" target="_blank" rel="noopener">Homepage (Latest row)</a>
+        </li>
+        <li>
+          <a href="/gallery" class="link-arrow" target="_blank" rel="noopener">Gallery page</a>
+        </li>
+        <li>
+          <a href="/media/events" class="link-arrow" target="_blank" rel="noopener">Events page</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</AdminLayout>

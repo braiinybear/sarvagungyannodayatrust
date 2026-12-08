@@ -2,14 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE_INFO } from '../data/siteData';
-import { GALLERY_PHOTOS, GALLERY_CATEGORIES } from '../data/galleryData';
+import { listGalleryPhotos, listGalleryTags } from '../lib/db';
 
-const counts: Record<string, number> = { All: GALLERY_PHOTOS.length };
-for (const photo of GALLERY_PHOTOS) {
+export const prerender = false;
+
+const photos = await listGalleryPhotos();
+const tags = await listGalleryTags(photos);
+
+const counts: Record<string, number> = { All: photos.length };
+for (const photo of photos) {
   counts[photo.tag] = (counts[photo.tag] || 0) + 1;
 }
 
-const FILTERS = GALLERY_CATEGORIES.map((label) => ({
+const FILTERS = ['All', ...tags].map((label) => ({
   label,
   count: counts[label] ?? 0,
 }));
@@ -50,13 +55,18 @@ const FILTERS = GALLERY_CATEGORIES.map((label) => ({
           ))}
         </div>
         <p class="text-ink-faint text-sm" id="gallery-count" aria-live="polite">
-          Showing all {GALLERY_PHOTOS.length} photos
+          Showing all {photos.length} photos
         </p>
       </div>
 
       <!-- Grid -->
+      {photos.length === 0 ? (
+        <p class="text-center text-ink-faint text-sm py-16 border border-line bg-white">
+          No photos have been published yet.
+        </p>
+      ) : (
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="gallery-grid" data-animate="stagger">
-        {GALLERY_PHOTOS.map((photo, i) => (
+        {photos.map((photo, i) => (
           <button
             type="button"
             class="gallery-item group relative overflow-hidden border border-line bg-mist aspect-square text-left"
@@ -85,6 +95,7 @@ const FILTERS = GALLERY_CATEGORIES.map((label) => ({
           </button>
         ))}
       </div>
+      )}
 
       <p class="text-center text-ink-faint text-sm mt-10" data-animate="fade-up">
         Want the stories behind these pictures?

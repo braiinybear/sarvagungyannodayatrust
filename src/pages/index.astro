@@ -4,6 +4,11 @@ import ProgramCard from '../components/ProgramCard.astro';
 import PhilosophyBlock from '../components/PhilosophyBlock.astro';
 import { SITE_INFO } from '../data/siteData';
 import { PROGRAMS } from '../data/programsData';
+import { listLatestEvents } from '../lib/db';
+
+export const prerender = false;
+
+const LATEST = await listLatestEvents(3);
 ---
 
 <BaseLayout title="Sarvagun Gyannodaya Trust — Education, Sports, Culture & Social Service">
@@ -46,30 +51,6 @@ import { PROGRAMS } from '../data/programsData';
     </div>
   </section>
 
-  <!-- Impact at a Glance -->
-  <section class="bg-white border-b border-line">
-    <div class="shell py-14 md:py-16">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-8">
-        <div>
-          <p class="font-display text-4xl md:text-[3.25rem] font-semibold text-ink tracking-tight leading-none" data-animate="counter" data-target="50000" data-suffix="+">0</p>
-          <p class="text-ink-faint text-sm mt-3">Lives impacted across India</p>
-        </div>
-        <div>
-          <p class="font-display text-4xl md:text-[3.25rem] font-semibold text-ink tracking-tight leading-none" data-animate="counter" data-target="30" data-suffix="+">0</p>
-          <p class="text-ink-faint text-sm mt-3">Communities reached</p>
-        </div>
-        <div>
-          <p class="font-display text-4xl md:text-[3.25rem] font-semibold text-ink tracking-tight leading-none" data-animate="counter" data-target="7">0</p>
-          <p class="text-ink-faint text-sm mt-3">Focus pillars of impact</p>
-        </div>
-        <div>
-          <p class="font-display text-4xl md:text-[3.25rem] font-semibold text-ink tracking-tight leading-none">100%</p>
-          <p class="text-ink-faint text-sm mt-3">Transparent fund allocation</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Latest Section — Tata Trusts "Latest" horizontal cards with category badges -->
   <section class="section bg-white">
     <div class="shell">
@@ -84,76 +65,39 @@ import { PROGRAMS } from '../data/programsData';
       </div>
 
       <!-- 3-column editorial cards (Tata Trusts "Latest" section pattern) -->
+      {LATEST.length === 0 ? (
+        <p class="text-ink-faint text-sm py-10 border border-line bg-white text-center">
+          Check back soon — updates are on the way.
+        </p>
+      ) : (
       <div class="grid md:grid-cols-3 gap-6" data-animate="stagger">
-        <article class="card group">
-          <div class="relative overflow-hidden">
-            <img
-              src="/images/education/62d11f3a-0d11-4f51-8e94-093d8ea4fcb3.jpg"
-              alt="Education initiative"
-              class="w-full aspect-4/3 object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              loading="lazy"
-            />
-            <span class="badge badge-education absolute top-3 right-3">Education</span>
-          </div>
-          <div class="p-5">
-            <h3 class="font-display text-lg font-semibold text-ink mb-2 leading-snug">
-              <a href="/our-work/education" class="hover:text-saffron transition-colors">
-                Opening New Learning Centers in Rural Uttarakhand
-              </a>
-            </h3>
-            <p class="text-ink-faint text-sm leading-relaxed mb-4 line-clamp-3">
-              Our latest Gyannodaya centers are bringing quality education to children in remote hill villages, combining modern pedagogy with Swami Vivekananda's vision of character-building.
-            </p>
-            <a href="/our-work/education" class="link-more text-sm">Read more</a>
-          </div>
-        </article>
-
-        <article class="card group">
-          <div class="relative overflow-hidden">
-            <img
-              src="/images/sports/275cd986-31c3-46ba-81a1-947f509f28c5.jpg"
-              alt="Sports initiative"
-              class="w-full aspect-4/3 object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              loading="lazy"
-            />
-            <span class="badge badge-sports absolute top-3 right-3">Sports</span>
-          </div>
-          <div class="p-5">
-            <h3 class="font-display text-lg font-semibold text-ink mb-2 leading-snug">
-              <a href="/our-work/sports" class="hover:text-saffron transition-colors">
-                Young Athletes Shine at State-Level Championships
-              </a>
-            </h3>
-            <p class="text-ink-faint text-sm leading-relaxed mb-4 line-clamp-3">
-              Twelve athletes from our training camps represented their districts in athletics, kabaddi, and wrestling, continuing the tradition of physical excellence and discipline.
-            </p>
-            <a href="/our-work/sports" class="link-more text-sm">Read more</a>
-          </div>
-        </article>
-
-        <article class="card group">
-          <div class="relative overflow-hidden">
-            <img
-              src="/images/nation-building/cba21d87-8102-4556-9239-f1b6a9f25ef3.jpg"
-              alt="Cultural event"
-              class="w-full aspect-4/3 object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              loading="lazy"
-            />
-            <span class="badge badge-culture absolute top-3 right-3">Culture &amp; Art</span>
-          </div>
-          <div class="p-5">
-            <h3 class="font-display text-lg font-semibold text-ink mb-2 leading-snug">
-              <a href="/our-work/culture-art" class="hover:text-saffron transition-colors">
-                Preserving Folk Arts Through Community Workshops
-              </a>
-            </h3>
-            <p class="text-ink-faint text-sm leading-relaxed mb-4 line-clamp-3">
-              Our cultural preservation program is documenting and reviving traditional art forms, connecting younger generations with their heritage through hands-on workshops.
-            </p>
-            <a href="/our-work/culture-art" class="link-more text-sm">Read more</a>
-          </div>
-        </article>
+        {LATEST.map((item) => (
+          <article class="card group">
+            <div class="relative overflow-hidden">
+              <img
+                src={item.image}
+                alt={item.title}
+                class="w-full aspect-4/3 object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+              <span class="badge badge-sports absolute top-3 right-3">{item.categoryLabel}</span>
+            </div>
+            <div class="p-5">
+              <span class="text-xs font-bold text-saffron-deep uppercase tracking-wider mb-2 block">{item.date}</span>
+              <h3 class="font-display text-lg font-semibold text-ink mb-2 leading-snug">
+                <a href="/media/events" class="hover:text-saffron transition-colors">
+                  {item.title}
+                </a>
+              </h3>
+              <p class="text-ink-faint text-sm leading-relaxed mb-4 line-clamp-3">
+                {item.summary}
+              </p>
+              <a href="/media/events" class="link-more text-sm">Read more</a>
+            </div>
+          </article>
+        ))}
       </div>
+      )}
     </div>
   </section>
 

@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { EVENTS } from '../../data/mediaData';
+import { listEvents } from '../../lib/db';
+
+export const prerender = false;
+
+const EVENTS = await listEvents();
 ---
 
 <BaseLayout title="Events & Campaigns — Media" description="Upcoming and past events, youth summits, and sports tournaments.">
@@ -13,6 +17,11 @@ import { EVENTS } from '../../data/mediaData';
 
   <section class="section bg-slate-50">
     <div class="shell max-w-5xl mx-auto">
+      {EVENTS.length === 0 ? (
+        <p class="text-center text-slate-500 text-sm py-16 border border-slate-200 bg-white">
+          No events have been published yet.
+        </p>
+      ) : (
       <div class="grid md:grid-cols-2 gap-8">
         {EVENTS.map((item) => (
           <div class="vibrant-card overflow-hidden flex flex-col justify-between border-t-4 border-t-emerald-600">
@@ -37,6 +46,7 @@ import { EVENTS } from '../../data/mediaData';
           </div>
         ))}
       </div>
+      )}
     </div>
   </section>
 </BaseLayout>
