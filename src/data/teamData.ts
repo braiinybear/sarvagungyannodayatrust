@@ -30,16 +30,39 @@ export const LEADERSHIP: Leader[] = [
     image: "/images/rahul-rawat.png"
   },
   {
-    name: "[Trustee Name]",
-    role: "Managing Trustee",
-    bio: "[Brief description of role and contribution]",
-    initials: "T"
+    name: "Abhay Rana",
+    role: "Member",
+    bio: "Supports the trust's mission and day-to-day initiatives.",
+    initials: "AR",
+    image: "/images/members/abhay-rana.jpeg"
   },
   {
-    name: "[Trustee Name]",
-    role: "Trustee",
-    bio: "[Brief description of role and contribution]",
-    initials: "T"
+    name: "Anurag Singh",
+    role: "Member",
+    bio: "Supports the trust's mission and day-to-day initiatives.",
+    initials: "AS",
+    image: "/images/members/anurag-singh.jpeg"
+  },
+  {
+    name: "Jonish Chaudhary",
+    role: "Member",
+    bio: "Supports the trust's mission and day-to-day initiatives.",
+    initials: "JC",
+    image: "/images/members/jonish-chaudhary.jpeg"
+  },
+  {
+    name: "Rajat Rana",
+    role: "Member",
+    bio: "Supports the trust's mission and day-to-day initiatives.",
+    initials: "RR",
+    image: "/images/members/rajat-rana.jpeg"
+  },
+  {
+    name: "Varun Dumaga",
+    role: "Member",
+    bio: "Supports the trust's mission and day-to-day initiatives.",
+    initials: "VD",
+    image: "/images/members/varun-dumaga.jpeg"
   }
 ];
 

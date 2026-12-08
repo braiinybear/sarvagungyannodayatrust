@@ -55,9 +55,9 @@ import { LEADERSHIP, FOUNDER_ACHIEVEMENTS } from '../../data/teamData';
       </div>
 
       <!-- Leadership Profiles Grid -->
-      <h3 class="text-2xl font-display font-bold text-ink mb-8 text-center">Executive Leadership & Management</h3>
+      <h3 class="text-2xl font-display font-bold text-ink mb-8 text-center">Our Members</h3>
       <div class="grid md:grid-cols-3 gap-8">
-        {LEADERSHIP.map((member) => (
+        {LEADERSHIP.filter((member) => !member.isFounder).map((member) => (
           <div class="card p-8 text-center flex flex-col justify-between">
             <div>
               <div class="w-24 h-24 rounded-2xl overflow-hidden bg-mist mx-auto mb-5 border border-line flex items-center justify-center">
