@@ -12,6 +12,10 @@ function normalize(pathname: string): string {
 export const onRequest = defineMiddleware(async (context, next) => {
   const path = normalize(new URL(context.request.url).pathname);
 
+  if (path === '/about/board-of-trustees') {
+    return context.redirect('/about/leadership', 301);
+  }
+
   if (path === '/admin' || path.startsWith('/admin/')) {
     if (!PUBLIC_ADMIN_PATHS.has(path) && !(await isAuthenticated(context.request))) {
       return context.redirect('/admin/login', 302);
